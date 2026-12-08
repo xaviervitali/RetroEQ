@@ -143,8 +143,8 @@ private struct NowPlayingBadge: View {
             .lineLimit(1)
         }
 
-        Text(analyzer.isLiveInput ? "🎤 iPhone connecté · son réel"
-                                  : "🎤 iPhone non connecté · animation simulée")
+        Text(analyzer.isLiveInput ? "📡 Émetteur connecté · son réel"
+                                  : "📡 Aucun émetteur · animation simulée")
             .font(.retro(13, weight: .medium))
             .foregroundStyle(analyzer.isLiveInput ? Color.green : Color.white.opacity(0.55))
             .animation(.easeInOut(duration: 0.3), value: analyzer.isLiveInput)

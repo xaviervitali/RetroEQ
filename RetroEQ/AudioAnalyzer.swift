@@ -22,7 +22,7 @@ final class AudioAnalyzer: ObservableObject {
     @Published var isMediaPlaying: Bool = false
     @Published var nowPlayingTitle: String  = ""
     @Published var nowPlayingArtist: String = ""
-    /// True while the iPhone app (RetroEQ Ear) is sending real microphone levels.
+    /// True while a sender (RetroEQ Mac or RetroEQ Ear) is sending real audio levels.
     @Published var isLiveInput: Bool = false
 
     private var animTimer: Timer?
@@ -35,12 +35,12 @@ final class AudioAnalyzer: ObservableObject {
     private let musicPlayer = MPMusicPlayerController.systemMusicPlayer
     private var observers: [NSObjectProtocol] = []
 
-    // Real levels from the iPhone microphone
+    // Real levels from a sender (Mac system audio or iPhone microphone)
     private let receiver = LiveLevelsReceiver()
     private var livePacket: LevelsPacket?
     private var lastLiveDate: Date = .distantPast
     private var systemPlaying = false
-    /// Song recognised by the iPhone (ShazamKit), used when the Music app gives no title.
+    /// Song recognised by the sender (ShazamKit), used when the Music app gives no title.
     private var liveTrack: TrackPacket?
 
     // MARK: – Lifecycle
@@ -109,7 +109,7 @@ final class AudioAnalyzer: ObservableObject {
             artist = item.artist ?? ""
         }
 
-        // 1b. Otherwise, the song the iPhone recognised (while it is still listening).
+        // 1b. Otherwise, the song the sender recognised (while it is still sending).
         if title.isEmpty, let track = liveTrack,
            Date().timeIntervalSince(lastLiveDate) < 15 {
             title  = track.title
@@ -140,7 +140,7 @@ final class AudioAnalyzer: ObservableObject {
         updatePeaks()
     }
 
-    /// Real spectrum from the iPhone: fast attack, smoothed release.
+    /// Real spectrum from a sender: fast attack, smoothed release.
     private func liveTick(_ packet: LevelsPacket) {
         let playing = systemPlaying || packet.loudness > 0.08
         if isMediaPlaying != playing { isMediaPlaying = playing }

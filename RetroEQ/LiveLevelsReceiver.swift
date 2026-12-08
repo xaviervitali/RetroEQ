@@ -2,7 +2,7 @@ import Foundation
 import Network
 
 /// Advertises RetroEQ on the local network (Bonjour `_retroeq._udp`) and
-/// receives the audio levels the iPhone app measures with its microphone.
+/// receives the audio levels measured by a sender (RetroEQ Mac or RetroEQ Ear).
 /// Everything runs on the main queue.
 final class LiveLevelsReceiver {
 

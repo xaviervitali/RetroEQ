@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>RetroEQ reçoit le son capté par l'iPhone (app RetroEQ Ear) sur le réseau local.</string>
+	<string>RetroEQ reçoit les niveaux audio envoyés par le Mac (RetroEQ Mac) ou l'iPhone (RetroEQ Ear) sur le réseau local.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_retroeq._udp</string>
