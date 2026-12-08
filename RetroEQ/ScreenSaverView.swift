@@ -7,6 +7,10 @@ struct ScreenSaverView: View {
     @ObservedObject var analyzer: AudioAnalyzer
     @ObservedObject var settings: EQSettings
 
+    /// Shown after a short delay without any sender, so it never flickers
+    /// at launch or on a dropped packet.
+    @State private var showConnectPrompt = false
+
     var body: some View {
         ZStack {
             RetroBackdrop(colorScheme: settings.colorScheme,
@@ -14,9 +18,24 @@ struct ScreenSaverView: View {
 
             visualizer
                 .padding(paddingForStyle)
+                .opacity(showConnectPrompt ? 0.3 : 1)
 
             if settings.showNowPlaying {
                 nowPlayingOverlay
+            }
+
+            if showConnectPrompt {
+                ConnectPrompt(colorScheme: settings.colorScheme)
+                    .transition(.opacity.combined(with: .scale(scale: 0.96)))
+            }
+        }
+        .animation(.easeInOut(duration: 0.5), value: showConnectPrompt)
+        .task(id: analyzer.isLiveInput) {
+            if analyzer.isLiveInput {
+                showConnectPrompt = false
+            } else {
+                try? await Task.sleep(for: .seconds(2))
+                if !Task.isCancelled { showConnectPrompt = true }
             }
         }
     }
@@ -108,6 +127,63 @@ struct ScreenSaverView: View {
         switch settings.style {
         case .vuMeter: return EdgeInsets(top: 60, leading: 60, bottom: 60, trailing: 60)
         default:       return EdgeInsets(top: 0,  leading: 0,  bottom: 0,  trailing: 0)
+        }
+    }
+}
+
+// MARK: – "No sender" prompt
+
+private struct ConnectPrompt: View {
+    let colorScheme: EQColorScheme
+
+    var body: some View {
+        VStack(spacing: 22) {
+            Image(systemName: "antenna.radiowaves.left.and.right.slash")
+                .font(.system(size: 54, weight: .bold))
+                .foregroundStyle(colorScheme.primaryColor)
+                .shadow(color: colorScheme.glowColor, radius: 12)
+
+            Text("AUCUN ÉMETTEUR CONNECTÉ")
+                .font(.retro(34, weight: .black))
+                .foregroundStyle(colorScheme.primaryColor)
+                .shadow(color: colorScheme.glowColor, radius: 10)
+
+            VStack(alignment: .leading, spacing: 12) {
+                step("1", "Ouvre RetroEQ Mac sur ton Mac, ou RetroEQ Ear sur ton iPhone.")
+                step("2", "Vérifie qu'il est sur le même réseau que l'Apple TV.")
+                step("3", "Mets de la musique : l'animation suivra le son.")
+            }
+            .padding(.top, 6)
+
+            Text("En attendant, l'animation est simulée.")
+                .font(.retro(16, weight: .medium))
+                .foregroundStyle(.white.opacity(0.5))
+                .padding(.top, 4)
+        }
+        .padding(.horizontal, 56)
+        .padding(.vertical, 44)
+        .frame(maxWidth: 820)
+        .background(Color.black.opacity(0.72))
+        .overlay(
+            RoundedRectangle(cornerRadius: 10)
+                .stroke(colorScheme.primaryColor.opacity(0.8), lineWidth: 2)
+                .shadow(color: colorScheme.glowColor, radius: 10)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 10))
+    }
+
+    private func step(_ number: String, _ text: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 16) {
+            Text(number)
+                .font(.retro(22, weight: .black))
+                .foregroundStyle(.black)
+                .frame(width: 34, height: 34)
+                .background(colorScheme.primaryColor)
+                .clipShape(RoundedRectangle(cornerRadius: 4))
+            Text(text)
+                .font(.retro(21, weight: .medium))
+                .foregroundStyle(.white.opacity(0.9))
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }
