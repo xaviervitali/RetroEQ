@@ -149,9 +149,9 @@ private struct ConnectPrompt: View {
                 .shadow(color: colorScheme.glowColor, radius: 10)
 
             VStack(alignment: .leading, spacing: 12) {
-                step("1", "Ouvre RetroEQ Mac sur ton Mac, ou RetroEQ Ear sur ton iPhone.")
-                step("2", "Vérifie qu'il est sur le même réseau que l'Apple TV.")
-                step("3", "Mets de la musique : l'animation suivra le son.")
+                step("1", "Ouvrez RetroEQ Mac sur votre Mac, ou RetroEQ Ear sur votre iPhone.")
+                step("2", "Vérifiez qu'il est sur le même réseau que l'Apple TV.")
+                step("3", "Lancez de la musique : l'animation suivra le son.")
             }
             .padding(.top, 6)
 

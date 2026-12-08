@@ -69,7 +69,7 @@ struct EarView: View {
                     .shadow(color: accent.opacity(0.7), radius: 14)
             }
 
-            Text("Pose l'iPhone près des enceintes et laisse l'app ouverte.")
+            Text("Posez l'iPhone près des enceintes et laissez l'app ouverte.")
                 .font(.system(size: 12, design: .monospaced))
                 .foregroundStyle(.white.opacity(0.5))
         }
