@@ -8,6 +8,8 @@
 
 /* Begin PBXFileReference section */
 		1BC11EFC3028B63900C61D5C /* RetroEQ.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RetroEQ.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EA0000000000000000000001 /* RetroEQ Ear.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "RetroEQ Ear.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		EB0000000000000000000001 /* RetroEQ Mac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "RetroEQ Mac.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -16,10 +18,39 @@
 			path = RetroEQ;
 			sourceTree = "<group>";
 		};
+		EA0000000000000000000002 /* RetroEQEar */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RetroEQEar;
+			sourceTree = "<group>";
+		};
+		EA0000000000000000000003 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		EB0000000000000000000002 /* RetroEQMac */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RetroEQMac;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		1BC11EF93028B63900C61D5C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EA0000000000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EB0000000000000000000005 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +64,9 @@
 			isa = PBXGroup;
 			children = (
 				1BC11EFE3028B63900C61D5C /* RetroEQ */,
+				EA0000000000000000000002 /* RetroEQEar */,
+				EB0000000000000000000002 /* RetroEQMac */,
+				EA0000000000000000000003 /* Shared */,
 				1BC11EFD3028B63900C61D5C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +75,8 @@
 			isa = PBXGroup;
 			children = (
 				1BC11EFC3028B63900C61D5C /* RetroEQ.app */,
+				EA0000000000000000000001 /* RetroEQ Ear.app */,
+				EB0000000000000000000001 /* RetroEQ Mac.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -62,12 +98,59 @@
 			);
 			fileSystemSynchronizedGroups = (
 				1BC11EFE3028B63900C61D5C /* RetroEQ */,
+				EA0000000000000000000003 /* Shared */,
 			);
 			name = RetroEQ;
 			packageProductDependencies = (
 			);
 			productName = RetroEQ;
 			productReference = 1BC11EFC3028B63900C61D5C /* RetroEQ.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EA0000000000000000000007 /* RetroEQ Ear */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EA0000000000000000000008 /* Build configuration list for PBXNativeTarget "RetroEQ Ear" */;
+			buildPhases = (
+				EA0000000000000000000004 /* Sources */,
+				EA0000000000000000000005 /* Frameworks */,
+				EA0000000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				EA0000000000000000000002 /* RetroEQEar */,
+				EA0000000000000000000003 /* Shared */,
+			);
+			name = "RetroEQ Ear";
+			packageProductDependencies = (
+			);
+			productName = "RetroEQ Ear";
+			productReference = EA0000000000000000000001 /* RetroEQ Ear.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EB0000000000000000000007 /* RetroEQ Mac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EB0000000000000000000008 /* Build configuration list for PBXNativeTarget "RetroEQ Mac" */;
+			buildPhases = (
+				EB0000000000000000000004 /* Sources */,
+				EB0000000000000000000005 /* Frameworks */,
+				EB0000000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				EB0000000000000000000002 /* RetroEQMac */,
+				EA0000000000000000000003 /* Shared */,
+			);
+			name = "RetroEQ Mac";
+			packageProductDependencies = (
+			);
+			productName = "RetroEQ Mac";
+			productReference = EB0000000000000000000001 /* RetroEQ Mac.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -82,6 +165,12 @@
 				TargetAttributes = {
 					1BC11EFB3028B63900C61D5C = {
 						CreatedOnToolsVersion = 26.6;
+					};
+					EA0000000000000000000007 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					EB0000000000000000000007 = {
+						CreatedOnToolsVersion = 27.2;
 					};
 				};
 			};
@@ -100,6 +189,8 @@
 			projectRoot = "";
 			targets = (
 				1BC11EFB3028B63900C61D5C /* RetroEQ */,
+				EA0000000000000000000007 /* RetroEQ Ear */,
+				EB0000000000000000000007 /* RetroEQ Mac */,
 			);
 		};
 /* End PBXProject section */
@@ -112,10 +203,38 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		EA0000000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EB0000000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		1BC11EF83028B63900C61D5C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EA0000000000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EB0000000000000000000004 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -256,6 +375,7 @@
 				DEVELOPMENT_TEAM = 225PH672YX;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/RetroEQ-Info.plist";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -285,6 +405,7 @@
 				DEVELOPMENT_TEAM = 225PH672YX;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/RetroEQ-Info.plist";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -301,6 +422,126 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		EA0000000000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 225PH672YX;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/RetroEQEar-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "RetroEQ Ear";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xaviervitali.RetroEQ.ear;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		EA000000000000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 225PH672YX;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/RetroEQEar-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "RetroEQ Ear";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xaviervitali.RetroEQ.ear;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		EB0000000000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 225PH672YX;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/RetroEQMac-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "RetroEQ Mac";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xaviervitali.RetroEQ.mac;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		EB000000000000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 225PH672YX;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/RetroEQMac-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "RetroEQ Mac";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xaviervitali.RetroEQ.mac;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
@@ -321,6 +562,24 @@
 			buildConfigurations = (
 				1BC11F083028B63A00C61D5C /* Debug */,
 				1BC11F093028B63A00C61D5C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EA0000000000000000000008 /* Build configuration list for PBXNativeTarget "RetroEQ Ear" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EA0000000000000000000009 /* Debug */,
+				EA000000000000000000000A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EB0000000000000000000008 /* Build configuration list for PBXNativeTarget "RetroEQ Mac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EB0000000000000000000009 /* Debug */,
+				EB000000000000000000000A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

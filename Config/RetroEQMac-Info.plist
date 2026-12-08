@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>RetroEQ écoute le son joué par le Mac pour animer le visualiseur sur l'Apple TV et reconnaître le morceau. Le son n'est ni enregistré ni envoyé : seuls les niveaux de fréquences partent vers l'Apple TV.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>RetroEQ envoie les niveaux audio à RetroEQ sur l'Apple TV par le réseau local.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_retroeq._udp</string>
+	</array>
+</dict>
+</plist>

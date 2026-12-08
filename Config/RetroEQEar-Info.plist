@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>RetroEQ Ear écoute la musique de la pièce pour animer RetroEQ sur l'Apple TV et reconnaître le morceau.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>RetroEQ Ear envoie le son à RetroEQ sur l'Apple TV par le réseau local.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_retroeq._udp</string>
+	</array>
+</dict>
+</plist>

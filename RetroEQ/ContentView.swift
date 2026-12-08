@@ -124,6 +124,7 @@ private struct NowPlayingBadge: View {
     @ObservedObject var analyzer: AudioAnalyzer
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
         HStack(spacing: 8) {
             Circle()
                 .fill(analyzer.isMediaPlaying ? Color.green : Color.gray)
@@ -140,6 +141,13 @@ private struct NowPlayingBadge: View {
             .font(.retro(14, weight: .medium))
             .foregroundStyle(.white.opacity(0.85))
             .lineLimit(1)
+        }
+
+        Text(analyzer.isLiveInput ? "🎤 iPhone connecté · son réel"
+                                  : "🎤 iPhone non connecté · animation simulée")
+            .font(.retro(13, weight: .medium))
+            .foregroundStyle(analyzer.isLiveInput ? Color.green : Color.white.opacity(0.55))
+            .animation(.easeInOut(duration: 0.3), value: analyzer.isLiveInput)
         }
     }
 }

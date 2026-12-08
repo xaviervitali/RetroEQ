@@ -22,6 +22,8 @@ final class AudioAnalyzer: ObservableObject {
     @Published var isMediaPlaying: Bool = false
     @Published var nowPlayingTitle: String  = ""
     @Published var nowPlayingArtist: String = ""
+    /// True while the iPhone app (RetroEQ Ear) is sending real microphone levels.
+    @Published var isLiveInput: Bool = false
 
     private var animTimer: Timer?
     private var npTimer: Timer?
@@ -33,11 +35,30 @@ final class AudioAnalyzer: ObservableObject {
     private let musicPlayer = MPMusicPlayerController.systemMusicPlayer
     private var observers: [NSObjectProtocol] = []
 
+    // Real levels from the iPhone microphone
+    private let receiver = LiveLevelsReceiver()
+    private var livePacket: LevelsPacket?
+    private var lastLiveDate: Date = .distantPast
+    private var systemPlaying = false
+    /// Song recognised by the iPhone (ShazamKit), used when the Music app gives no title.
+    private var liveTrack: TrackPacket?
+
     // MARK: – Lifecycle
 
     func startMonitoring() {
         // Ambient + mix: never interrupt the audio of the app playing in the background.
         try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
+
+        receiver.onPacket = { [weak self] packet in
+            self?.livePacket   = packet
+            self?.lastLiveDate = Date()
+        }
+        receiver.onTrack = { [weak self] track in
+            guard let self, self.liveTrack != track else { return }
+            self.liveTrack = track
+            self.checkNowPlaying()
+        }
+        receiver.start()
 
         observeMusicApp()
         checkNowPlaying()
@@ -55,6 +76,7 @@ final class AudioAnalyzer: ObservableObject {
         animTimer = nil
         npTimer   = nil
 
+        receiver.stop()
         observers.forEach { NotificationCenter.default.removeObserver($0) }
         observers.removeAll()
         musicPlayer.endGeneratingPlaybackNotifications()
@@ -87,18 +109,59 @@ final class AudioAnalyzer: ObservableObject {
             artist = item.artist ?? ""
         }
 
+        // 1b. Otherwise, the song the iPhone recognised (while it is still listening).
+        if title.isEmpty, let track = liveTrack,
+           Date().timeIntervalSince(lastLiveDate) < 15 {
+            title  = track.title
+            artist = track.artist
+        }
+
         // 2. Any other app: only a yes/no signal, no metadata.
         let otherAudio = AVAudioSession.sharedInstance().isOtherAudioPlaying
 
-        isMediaPlaying   = musicPlaying || otherAudio
+        systemPlaying    = musicPlaying || otherAudio
+        if !isLiveInput { isMediaPlaying = systemPlaying }
         nowPlayingTitle  = title
         nowPlayingArtist = artist
-        targetEnergy     = isMediaPlaying ? 0.88 : 0.18
+        targetEnergy     = systemPlaying ? 0.88 : 0.18
     }
 
     // MARK: – Animation tick (called at ~60 fps)
 
     private func tick() {
+        let live = Date().timeIntervalSince(lastLiveDate) < 0.5 ? livePacket : nil
+        if isLiveInput != (live != nil) { isLiveInput = (live != nil) }
+
+        if let live {
+            liveTick(live)
+        } else {
+            simulatedTick()
+        }
+        updatePeaks()
+    }
+
+    /// Real spectrum from the iPhone: fast attack, smoothed release.
+    private func liveTick(_ packet: LevelsPacket) {
+        let playing = systemPlaying || packet.loudness > 0.08
+        if isMediaPlaying != playing { isMediaPlaying = playing }
+
+        var newAmps = amplitudes
+        for i in 0..<Self.bandCount {
+            let target = CGFloat(packet.bands[i])
+            let current = newAmps[i]
+            let rate: CGFloat = target > current ? 0.6 : 0.18
+            newAmps[i] = max(0.01, current + (target - current) * rate)
+        }
+        amplitudes = newAmps
+        energy = CGFloat(packet.loudness)
+
+        let previous = waveformSamples
+        waveformSamples = (0..<128).map { i in
+            previous[i] + (CGFloat(packet.waveform[i]) - previous[i]) * 0.5
+        }
+    }
+
+    private func simulatedTick() {
         let speed: CGFloat = isMediaPlaying ? 0.072 : 0.014
         phase  += speed
         energy += (targetEnergy - energy) * 0.04
@@ -122,18 +185,6 @@ final class AudioAnalyzer: ObservableObject {
         }
         amplitudes = newAmps
 
-        // Peak hold & decay
-        for i in 0..<count {
-            if newAmps[i] >= peakAmplitudes[i] {
-                peakAmplitudes[i] = newAmps[i]
-                peakHold[i] = 40          // hold for 40 frames ≈ 0.67 s
-            } else if peakHold[i] > 0 {
-                peakHold[i] -= 1
-            } else {
-                peakAmplitudes[i] = max(newAmps[i], peakAmplitudes[i] - 0.007)
-            }
-        }
-
         // Waveform (mono, -1…1 range)
         waveformSamples = (0..<128).map { i in
             let x = CGFloat(i) / 127.0
@@ -142,6 +193,21 @@ final class AudioAnalyzer: ObservableObject {
             let w3 =  sin(x * .pi * 13.0 + phase * 2.2) * 0.18
             let w4 =  sin(x * .pi * 1.5  - phase * 0.4) * 0.12
             return (w1 + w2 + w3 + w4) * energy
+        }
+    }
+
+    /// Peak hold & decay, for both live and simulated levels.
+    private func updatePeaks() {
+        let newAmps = amplitudes
+        for i in 0..<Self.bandCount {
+            if newAmps[i] >= peakAmplitudes[i] {
+                peakAmplitudes[i] = newAmps[i]
+                peakHold[i] = 40          // hold for 40 frames ≈ 0.67 s
+            } else if peakHold[i] > 0 {
+                peakHold[i] -= 1
+            } else {
+                peakAmplitudes[i] = max(newAmps[i], peakAmplitudes[i] - 0.007)
+            }
         }
     }
 
