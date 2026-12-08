@@ -1,8 +1,16 @@
 import Foundation
+import Combine
+import AVFAudio
 import MediaPlayer
 
-/// Detects Apple TV playback via MPNowPlayingInfoCenter and drives
-/// a procedural EQ animation that reacts to the playback state.
+/// Detects Apple TV playback and drives a procedural EQ animation that
+/// reacts to the playback state.
+///
+/// tvOS does not let an app read another app's audio or Now Playing info, so:
+/// - the Music app is read through the system music player (state, title,
+///   artist); tvOS has no MPMediaLibrary, so there is no permission prompt;
+/// - any other app (Spotify, YouTube…) is only detected as "audio is
+///   playing" through `AVAudioSession.isOtherAudioPlaying`, with no title.
 @MainActor
 final class AudioAnalyzer: ObservableObject {
 
@@ -22,9 +30,16 @@ final class AudioAnalyzer: ObservableObject {
     private var targetEnergy: CGFloat = 0.2
     private var peakHold: [Int] = Array(repeating: 0, count: bandCount)
 
+    private let musicPlayer = MPMusicPlayerController.systemMusicPlayer
+    private var observers: [NSObjectProtocol] = []
+
     // MARK: – Lifecycle
 
     func startMonitoring() {
+        // Ambient + mix: never interrupt the audio of the app playing in the background.
+        try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
+
+        observeMusicApp()
         checkNowPlaying()
         npTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in self?.checkNowPlaying() }
@@ -39,16 +54,45 @@ final class AudioAnalyzer: ObservableObject {
         npTimer?.invalidate()
         animTimer = nil
         npTimer   = nil
+
+        observers.forEach { NotificationCenter.default.removeObserver($0) }
+        observers.removeAll()
+        musicPlayer.endGeneratingPlaybackNotifications()
     }
 
     // MARK: – Now Playing detection
 
+    /// Reacts at once to Music app changes instead of waiting for the next poll.
+    private func observeMusicApp() {
+        musicPlayer.beginGeneratingPlaybackNotifications()
+        let names: [Notification.Name] = [
+            .MPMusicPlayerControllerPlaybackStateDidChange,
+            .MPMusicPlayerControllerNowPlayingItemDidChange,
+            AVAudioSession.silenceSecondaryAudioHintNotification,
+        ]
+        observers = names.map { name in
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                Task { @MainActor [weak self] in self?.checkNowPlaying() }
+            }
+        }
+    }
+
     private func checkNowPlaying() {
-        let info = MPNowPlayingInfoCenter.default().nowPlayingInfo
-        let rate = info?[MPNowPlayingInfoPropertyPlaybackRate] as? Double ?? 0
-        isMediaPlaying  = rate > 0
-        nowPlayingTitle  = info?[MPMediaItemPropertyTitle]  as? String ?? ""
-        nowPlayingArtist = info?[MPMediaItemPropertyArtist] as? String ?? ""
+        // 1. Music app: playback state, title and artist.
+        let musicPlaying = musicPlayer.playbackState == .playing
+        var title = ""
+        var artist = ""
+        if musicPlaying, let item = musicPlayer.nowPlayingItem {
+            title  = item.title  ?? ""
+            artist = item.artist ?? ""
+        }
+
+        // 2. Any other app: only a yes/no signal, no metadata.
+        let otherAudio = AVAudioSession.sharedInstance().isOtherAudioPlaying
+
+        isMediaPlaying   = musicPlaying || otherAudio
+        nowPlayingTitle  = title
+        nowPlayingArtist = artist
         targetEnergy     = isMediaPlaying ? 0.88 : 0.18
     }
 
