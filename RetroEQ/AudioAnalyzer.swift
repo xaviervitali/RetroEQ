@@ -19,6 +19,13 @@ final class AudioAnalyzer: ObservableObject {
     @Published var amplitudes: [CGFloat]     = Array(repeating: 0.01, count: bandCount)
     @Published var peakAmplitudes: [CGFloat] = Array(repeating: 0,    count: bandCount)
     @Published var waveformSamples: [CGFloat] = Array(repeating: 0,   count: 128)
+
+    static let historyLength = 64
+    static let waveformHistoryLength = 6
+    /// Last spectra, oldest first (one per tick, ~1 s at 60 fps).
+    private(set) var spectrumHistory: [[CGFloat]] = []
+    /// Last waveforms, oldest first, for the oscilloscope persistence.
+    private(set) var waveformHistory: [[CGFloat]] = []
     @Published var isMediaPlaying: Bool = false
     @Published var nowPlayingTitle: String  = ""
     @Published var nowPlayingArtist: String = ""
@@ -138,6 +145,7 @@ final class AudioAnalyzer: ObservableObject {
             simulatedTick()
         }
         updatePeaks()
+        recordHistory()
     }
 
     /// Real spectrum from a sender: fast attack, smoothed release.
@@ -193,6 +201,20 @@ final class AudioAnalyzer: ObservableObject {
             let w3 =  sin(x * .pi * 13.0 + phase * 2.2) * 0.18
             let w4 =  sin(x * .pi * 1.5  - phase * 0.4) * 0.12
             return (w1 + w2 + w3 + w4) * energy
+        }
+    }
+
+    /// Keeps the last spectra and waveforms for the styles that draw time
+    /// (Cascade, Crêtes, Pulsations, Oscilloscope). Not published: views read it
+    /// when `amplitudes` changes, which happens on the same tick.
+    private func recordHistory() {
+        spectrumHistory.append(amplitudes)
+        if spectrumHistory.count > Self.historyLength {
+            spectrumHistory.removeFirst(spectrumHistory.count - Self.historyLength)
+        }
+        waveformHistory.append(waveformSamples)
+        if waveformHistory.count > Self.waveformHistoryLength {
+            waveformHistory.removeFirst(waveformHistory.count - Self.waveformHistoryLength)
         }
     }
 

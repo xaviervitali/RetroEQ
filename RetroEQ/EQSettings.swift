@@ -53,5 +53,12 @@ final class EQSettings: ObservableObject {
         if let snp = defaults.object(forKey: "showNowPlaying") as? Bool {
             showNowPlaying = snp
         }
+
+        #if DEBUG
+        // Debug only: `-RetroEQStyle Cascade` at launch picks a style without the remote
+        // (screenshots from Xcode or devicectl). Not persisted.
+        if let raw = UserDefaults.standard.string(forKey: "RetroEQStyle"),
+           let v = VisualizerStyle(rawValue: raw) { style = v }
+        #endif
     }
 }

@@ -53,6 +53,30 @@ struct ScreenSaverView: View {
                 amplitudes:  analyzer.amplitudes,
                 colorScheme: settings.colorScheme
             )
+
+        case .oscilloscope:
+            OscilloscopeView(
+                history:     analyzer.waveformHistory,
+                colorScheme: settings.colorScheme
+            )
+
+        case .waterfall:
+            WaterfallView(
+                history:     analyzer.spectrumHistory,
+                colorScheme: settings.colorScheme
+            )
+
+        case .ridges:
+            RidgesView(
+                history:     analyzer.spectrumHistory,
+                colorScheme: settings.colorScheme
+            )
+
+        case .pulse:
+            PulseRingsView(
+                history:     analyzer.spectrumHistory,
+                colorScheme: settings.colorScheme
+            )
         }
     }
 
