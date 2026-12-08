@@ -25,7 +25,7 @@ tvOS ne donne à aucune app accès au flux audio du système. RetroEQ contourne 
    micro de la pièce
 ```
 
-- **RetroEQ Mac** (barre de menus, macOS 14.4+) capte tout le son joué par le Mac (Spotify, Musique, navigateur…) avec un *process tap* Core Audio. Il suffit de l'autorisation « Enregistrement audio », sans enregistrement de l'écran. Le son n'est ni enregistré ni transmis.
+- **RetroEQ Mac** (barre de menus, macOS 14.4+) capte tout le son joué par le Mac (Spotify, Musique, navigateur…) avec un *process tap* Core Audio. Il suffit de l'autorisation « Enregistrement audio du système uniquement » (Réglages Système › Confidentialité et sécurité › Enregistrement de l'écran et de l'audio système), sans enregistrement de l'écran ni accès au micro. Le son n'est ni enregistré ni transmis.
 - **RetroEQ Ear** (iPhone) écoute la pièce avec le micro, pour une platine, une chaîne hi-fi ou une enceinte.
 - Les deux calculent une FFT (Accelerate), la regroupent en 32 bandes logarithmiques avec un gain automatique, et reconnaissent le morceau avec ShazamKit.
 - **RetroEQ** (Apple TV) annonce le service en Bonjour et affiche les vrais niveaux dès qu'un paquet arrive. Sans émetteur, il revient à l'animation simulée et lit `MPNowPlayingInfoCenter` pour savoir si un média est en cours.
@@ -60,7 +60,7 @@ L'économiseur d'écran n'est pas encore une cible du projet Xcode : la marche �
 Ouvrez `RetroEQ.xcodeproj` dans Xcode, choisissez votre équipe dans *Signing & Capabilities*, puis lancez :
 
 - **RetroEQ** sur l'Apple TV (tvOS 26.5 minimum) ;
-- **RetroEQ Mac** sur le Mac (macOS 14.4 minimum), sur le même réseau. Au premier lancement, macOS demande l'accès au réseau local et à l'enregistrement audio ;
+- **RetroEQ Mac** sur le Mac (macOS 14.4 minimum), sur le même réseau. Au premier lancement, macOS demande l'accès au réseau local et à l'enregistrement de l'audio système ;
 - ou **RetroEQ Ear** sur l'iPhone.
 
 Pour la reconnaissance des morceaux, activez le service *ShazamKit* sur l'identifiant de chaque émetteur (`com.xaviervitali.RetroEQ.mac`, `com.xaviervitali.RetroEQ.ear`) dans le portail développeur Apple.

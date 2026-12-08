@@ -62,7 +62,7 @@ struct MacEarView: View {
             }
 
             if model.hearsNothing {
-                Text("Aucun son capté. Lance une musique ; si rien ne bouge, autorise RetroEQ dans Réglages Système › Confidentialité et sécurité › Enregistrement audio.")
+                Text("Aucun son capté. Lance une musique ; si rien ne bouge, autorise RetroEQ Mac dans Réglages Système › Confidentialité et sécurité › Enregistrement de l’écran et de l’audio système, section « Enregistrement audio du système uniquement » (pas dans Micro).")
                     .font(.system(size: 10, design: .monospaced))
                     .foregroundStyle(.yellow)
                     .fixedSize(horizontal: false, vertical: true)
