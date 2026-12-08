@@ -82,16 +82,9 @@ private struct SingleBarView: View {
             // Fixed-height container to anchor peak position
             Color.clear.frame(width: width, height: maxH)
 
-            // Bar body
-            RoundedRectangle(cornerRadius: min(width / 3, 4))
-                .fill(LinearGradient(
-                    colors: gradient,
-                    startPoint: .bottom,
-                    endPoint: .top
-                ))
-                .frame(width: width, height: barH)
-                .shadow(color: glowColor.opacity(0.85), radius: 5)
-                .shadow(color: glowColor.opacity(0.40), radius: 14)
+            // Bar body: hi-fi LED segments, unlit ones stay faintly visible
+            LEDColumn(level: amplitude, gradient: gradient, glowColor: glowColor)
+                .frame(width: width, height: maxH)
 
             // Peak dot — offset from bottom by (peak × maxH)
             if showPeak && peak * maxH > barH + 4 {
@@ -115,40 +108,61 @@ private struct MirroredBarView: View {
     let gradient: [Color]
     let glowColor: Color
 
-    private var barH: CGFloat { max(2, amplitude * halfMaxH) }
-
     var body: some View {
         VStack(spacing: 1) {
             // Top half — bar grows upward (gradient reversed)
             VStack(spacing: 0) {
-                Spacer(minLength: 0)
-                RoundedRectangle(cornerRadius: min(width / 3, 4))
-                    .fill(LinearGradient(
-                        colors: gradient.reversed(),
-                        startPoint: .bottom,
-                        endPoint: .top
-                    ))
-                    .frame(width: width, height: barH)
-                    .shadow(color: glowColor.opacity(0.85), radius: 5)
-                    .shadow(color: glowColor.opacity(0.40), radius: 14)
+                LEDColumn(level: amplitude, gradient: gradient, glowColor: glowColor)
+                    .frame(width: width, height: halfMaxH)
             }
             .frame(height: halfMaxH)
 
             // Bottom half — bar grows downward
             VStack(spacing: 0) {
-                RoundedRectangle(cornerRadius: min(width / 3, 4))
-                    .fill(LinearGradient(
-                        colors: gradient,
-                        startPoint: .bottom,
-                        endPoint: .top
-                    ))
-                    .frame(width: width, height: barH)
-                    .shadow(color: glowColor.opacity(0.85), radius: 5)
-                    .shadow(color: glowColor.opacity(0.40), radius: 14)
-                Spacer(minLength: 0)
+                LEDColumn(level: amplitude, gradient: gradient, glowColor: glowColor)
+                    .frame(width: width, height: halfMaxH)
+                    .scaleEffect(x: 1, y: -1)
             }
             .frame(height: halfMaxH)
         }
         .animation(.linear(duration: 0.04), value: amplitude)
+    }
+}
+
+// MARK: – LED column (segmented bar, like an 80s hi-fi spectrum display)
+
+private struct LEDColumn: View {
+    let level: CGFloat          // 0…1
+    let gradient: [Color]
+    let glowColor: Color
+
+    var body: some View {
+        Canvas { ctx, size in
+            let segH: CGFloat = 10
+            let gap: CGFloat = 4
+            let count = max(1, Int((size.height + gap) / (segH + gap)))
+            let lit = Int((level * CGFloat(count)).rounded())
+            for i in 0..<count {
+                let y = size.height - CGFloat(i + 1) * segH - CGFloat(i) * gap
+                let rect = CGRect(x: 0, y: y, width: size.width, height: segH)
+                let path = Path(roundedRect: rect, cornerRadius: 2)
+                let color = colorAt(CGFloat(i) / CGFloat(max(count - 1, 1)))
+                if i < lit {
+                    var glow = ctx
+                    glow.addFilter(.shadow(color: glowColor.opacity(0.7), radius: 6))
+                    glow.fill(path, with: .color(color))
+                } else {
+                    ctx.fill(path, with: .color(color.opacity(0.10)))
+                }
+            }
+        }
+        .animation(.linear(duration: 0.04), value: level)
+    }
+
+    /// Picks a colour along the palette gradient (bottom → top).
+    private func colorAt(_ t: CGFloat) -> Color {
+        guard gradient.count > 1 else { return gradient.first ?? .white }
+        let idx = min(Int(t * CGFloat(gradient.count - 1) + 0.5), gradient.count - 1)
+        return gradient[idx]
     }
 }

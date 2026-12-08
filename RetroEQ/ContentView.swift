@@ -14,7 +14,17 @@ struct ContentView: View {
                     .padding(50)
             }
             .frame(width: 480)
-            .background(Color(white: 0.04))
+            .background(
+                LinearGradient(colors: [Color(red: 0.10, green: 0.04, blue: 0.20),
+                                        Color(red: 0.05, green: 0.02, blue: 0.12)],
+                               startPoint: .top, endPoint: .bottom)
+            )
+            .overlay(alignment: .trailing) {
+                Rectangle()
+                    .fill(settings.colorScheme.primaryColor)
+                    .frame(width: 2)
+                    .shadow(color: settings.colorScheme.glowColor, radius: 10)
+            }
 
             // ── Right side: live preview ──────────────────────────────────
             ScreenSaverView(analyzer: analyzer, settings: settings)
@@ -37,13 +47,14 @@ private struct SettingsPanelContent: View {
 
             // App title
             VStack(alignment: .leading, spacing: 6) {
-                Text("RetroEQ")
-                    .font(.system(size: 46, weight: .black))
-                    .foregroundStyle(.white)
+                Text("RETRO·EQ")
+                    .font(.retro(46, weight: .black))
+                    .foregroundStyle(LinearGradient(colors: settings.colorScheme.gradient.reversed(),
+                                                    startPoint: .top, endPoint: .bottom))
                     .shadow(color: settings.colorScheme.glowColor, radius: 14)
-                Text("Économiseur d'écran · tvOS")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.secondary)
+                Text("ÉCONOMISEUR D'ÉCRAN · TVOS")
+                    .font(.retro(13, weight: .semibold))
+                    .foregroundStyle(settings.colorScheme.primaryColor.opacity(0.8))
                     .kerning(1.5)
             }
 
@@ -94,14 +105,14 @@ private struct SettingsPanelContent: View {
 
     private var divider: some View {
         Rectangle()
-            .fill(.white.opacity(0.08))
+            .fill(settings.colorScheme.primaryColor.opacity(0.35))
             .frame(height: 1)
     }
 
     private func sectionLabel(_ text: String) -> some View {
         Text(text)
-            .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(.secondary)
+            .font(.retro(13))
+            .foregroundStyle(settings.colorScheme.primaryColor)
             .textCase(.uppercase)
             .kerning(1.8)
     }
@@ -126,8 +137,8 @@ private struct NowPlayingBadge: View {
                     Text(analyzer.isMediaPlaying ? "En lecture" : "Aucune lecture détectée")
                 }
             }
-            .font(.system(size: 14))
-            .foregroundStyle(.secondary)
+            .font(.retro(14, weight: .medium))
+            .foregroundStyle(.white.opacity(0.85))
             .lineLimit(1)
         }
     }
@@ -146,12 +157,12 @@ private struct StyleRow: View {
             HStack(spacing: 14) {
                 Image(systemName: style.systemImage)
                     .font(.title3)
-                    .foregroundStyle(isSelected ? primaryColor : .secondary)
+                    .foregroundStyle(isSelected ? primaryColor : .white.opacity(0.6))
                     .frame(width: 28)
 
                 Text(style.rawValue)
-                    .font(.system(size: 19, weight: isSelected ? .semibold : .regular))
-                    .foregroundStyle(isSelected ? .white : .secondary)
+                    .font(.retro(19, weight: isSelected ? .bold : .regular))
+                    .foregroundStyle(isSelected ? .white : .white.opacity(0.7))
 
                 Spacer()
 
@@ -190,8 +201,8 @@ private struct ColorPaletteButton: View {
                 .shadow(color: isSelected ? scheme.glowColor.opacity(0.8) : .clear, radius: 6)
 
                 Text(scheme.rawValue)
-                    .font(.system(size: 13))
-                    .foregroundStyle(isSelected ? .white : .secondary)
+                    .font(.retro(13, weight: .medium))
+                    .foregroundStyle(isSelected ? .white : .white.opacity(0.7))
                     .lineLimit(1)
             }
             .padding(10)
@@ -213,9 +224,9 @@ private struct BarOptions: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Options des batons")
+            Text("Options des bâtons")
                 .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.white.opacity(0.75))
                 .textCase(.uppercase)
                 .kerning(1.8)
 
@@ -223,7 +234,7 @@ private struct BarOptions: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Nombre de barres : \(settings.barCount)")
                     .font(.system(size: 15))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.white.opacity(0.75))
 
                 HStack(spacing: 10) {
                     ForEach([8, 16, 24, 32], id: \.self) { count in
