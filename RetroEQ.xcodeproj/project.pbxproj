@@ -256,7 +256,6 @@
 				DEVELOPMENT_TEAM = 225PH672YX;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSAppleMusicUsageDescription = "RetroEQ lit le titre et l'artiste en cours dans l'app Musique pour les afficher et animer l'égaliseur.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -286,7 +285,6 @@
 				DEVELOPMENT_TEAM = 225PH672YX;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSAppleMusicUsageDescription = "RetroEQ lit le titre et l'artiste en cours dans l'app Musique pour les afficher et animer l'égaliseur.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
 				LD_RUNPATH_SEARCH_PATHS = (

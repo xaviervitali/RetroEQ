@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import AVFAudio
 import MediaPlayer
 
@@ -7,7 +8,7 @@ import MediaPlayer
 ///
 /// tvOS does not let an app read another app's audio or Now Playing info, so:
 /// - the Music app is read through the system music player (state, title,
-///   artist), after the user allows media library access;
+///   artist); tvOS has no MPMediaLibrary, so there is no permission prompt;
 /// - any other app (Spotify, YouTube…) is only detected as "audio is
 ///   playing" through `AVAudioSession.isOtherAudioPlaying`, with no title.
 @MainActor
@@ -30,7 +31,6 @@ final class AudioAnalyzer: ObservableObject {
     private var peakHold: [Int] = Array(repeating: 0, count: bandCount)
 
     private let musicPlayer = MPMusicPlayerController.systemMusicPlayer
-    private var libraryAuthorized = false
     private var observers: [NSObjectProtocol] = []
 
     // MARK: – Lifecycle
@@ -40,7 +40,6 @@ final class AudioAnalyzer: ObservableObject {
         try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
 
         observeMusicApp()
-        requestLibraryAccess()
         checkNowPlaying()
         npTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in self?.checkNowPlaying() }
@@ -63,22 +62,6 @@ final class AudioAnalyzer: ObservableObject {
 
     // MARK: – Now Playing detection
 
-    private func requestLibraryAccess() {
-        switch MPMediaLibrary.authorizationStatus() {
-        case .authorized:
-            libraryAuthorized = true
-        case .notDetermined:
-            MPMediaLibrary.requestAuthorization { status in
-                Task { @MainActor [weak self] in
-                    self?.libraryAuthorized = (status == .authorized)
-                    self?.checkNowPlaying()
-                }
-            }
-        default:
-            libraryAuthorized = false
-        }
-    }
-
     /// Reacts at once to Music app changes instead of waiting for the next poll.
     private func observeMusicApp() {
         musicPlayer.beginGeneratingPlaybackNotifications()
@@ -96,15 +79,12 @@ final class AudioAnalyzer: ObservableObject {
 
     private func checkNowPlaying() {
         // 1. Music app: playback state, title and artist.
-        var musicPlaying = false
+        let musicPlaying = musicPlayer.playbackState == .playing
         var title = ""
         var artist = ""
-        if libraryAuthorized {
-            musicPlaying = musicPlayer.playbackState == .playing
-            if musicPlaying, let item = musicPlayer.nowPlayingItem {
-                title  = item.title  ?? ""
-                artist = item.artist ?? ""
-            }
+        if musicPlaying, let item = musicPlayer.nowPlayingItem {
+            title  = item.title  ?? ""
+            artist = item.artist ?? ""
         }
 
         // 2. Any other app: only a yes/no signal, no metadata.
