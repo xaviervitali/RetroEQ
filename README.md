@@ -4,12 +4,16 @@ Visualiseur audio d'inspiration rétro pour Apple TV, écrit en SwiftUI.
 
 ## Styles
 
-Quatre styles d'affichage, au choix :
+Huit styles d'affichage, au choix :
 
 - **Bâtons** : barres de fréquences
 - **Ondes** : ondes néon
 - **VU-mètre**
 - **Circulaire** : spectre en cercle
+- **Oscilloscope** : forme d'onde
+- **Cascade**
+- **Crêtes**
+- **Pulsations**
 
 Des thèmes de couleurs et des réglages (`EQSettings`) permettent de personnaliser le rendu.
 
